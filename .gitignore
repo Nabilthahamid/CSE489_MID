@@ -11,3 +11,4 @@ build/
 *.apk
 *.aab
 .kotlin/
+/API_Reference.html
