@@ -1,0 +1,3 @@
+# Copy this file to local.properties (git-ignored) and fill in your values.
+sdk.dir=C:/Users/YOU/AppData/Local/Android/Sdk
+API_KEY=YOUR_KEY_HERE

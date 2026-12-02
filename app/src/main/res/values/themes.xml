@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.SmartLandmarks" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
