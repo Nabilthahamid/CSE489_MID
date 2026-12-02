@@ -24,7 +24,6 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "API_KEY", "\"$apiKey\"")
         buildConfigField("String", "BASE_URL", "\"https://labs.anontech.info/cse489/exm3/\"")
     }
@@ -41,9 +40,6 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
-    }
-    testOptions {
-        unitTests.isReturnDefaultValues = true
     }
 }
 
@@ -82,10 +78,4 @@ dependencies {
     implementation(libs.coil.network)
     implementation(libs.osmdroid)
     implementation(libs.play.location)
-
-    testImplementation(libs.junit)
-    testImplementation(libs.kotlinx.coroutines.test)
-    androidTestImplementation(libs.androidx.test.runner)
-    androidTestImplementation(libs.androidx.test.ext.junit)
-    androidTestImplementation(libs.kotlinx.coroutines.test)
 }

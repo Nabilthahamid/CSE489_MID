@@ -20,7 +20,6 @@ How to set up and run
      The key is read at build time into BuildConfig.API_KEY and appended to every request by an
      OkHttp interceptor. It is never hard-coded in source.
   3. Build / install:   ./gradlew assembleDebug      (APK: app/build/outputs/apk/debug)
-  4. Unit tests:        ./gradlew testDebugUnitTest
   Requirements: JDK 17+, Android SDK platform 37, minSdk 26 device or emulator (with Google Play
   services, needed by the fused location provider).
 
@@ -115,11 +114,11 @@ Background work (one WorkManager mechanism, unique work "visit-sync"):
   "failed", HTTP 404 job_not_found, or HTTP 403, the row is marked FAILED with the message and is
   not retried forever. Network errors (IOException) cause Result.retry(). The Room rows are the
   truth, so work survives process death; the UI only observes WorkInfo for a "Syncing..." hint.
-  The engine depends on small VisitStore / VisitRemote interfaces so it is unit-tested with fakes.
+  The engine depends on small VisitStore / VisitRemote interfaces, so it can be tested with fakes.
 
-Unit tests (app/src/test): score-colour mapping, sort/filter, DTO mapping and lenient JSON, error
-mapping, input validation, image sampling math, and the sync engine (done, polling, timeout,
-offline, 404/403, server-side failure, retry limits).
+Tests: the unit and instrumented tests written during development were removed from this
+submission; the sync engine is isolated behind VisitStore / VisitRemote interfaces so it stays
+testable with fakes.
 
 
 6. CHALLENGES FACED

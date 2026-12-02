@@ -20,7 +20,8 @@ wrote the prompt], the AI produced:
 * The WorkManager mechanism: VisitSyncEngine, VisitSyncWorker, scheduler, and the offline visit queue.
 * Utilities: location provider, connectivity observer, image compressor, score-to-colour mapping.
 * All Compose screens (Map, Landmarks, Activity, Add/View), ViewModels and navigation.
-* Unit tests (score colours, sort/filter, mapping, validation, error mapping, sync engine with fakes).
+* Unit and instrumented tests (72 in total, all passing when run). They were deleted from the final
+  submission at the student's request; they remain in the git history.
 * README.txt and this draft.
 * The git commit history was created by the AI in small steps while building.
   [STUDENT TO VERIFY: whether you made further commits yourself]
@@ -29,8 +30,9 @@ wrote the prompt], the AI produced:
 -------------------------------------
 * It did not have the student's API key, so the app was NOT run against the real API with a valid key.
   Only an unauthenticated request was made, to confirm the 403 {"error":"invalid_or_expired_key"} shape.
-* It did not run the app on an emulator or device. Compilation (./gradlew assembleDebug) and the unit
-  tests (./gradlew testDebugUnitTest) were run; UI, GPS, WorkManager timing and offline behaviour
+* The app was not exercised on a device beyond one launch. Compilation (./gradlew assembleDebug), 47 unit tests and 25 on-device
+  Room/repository tests were run, and the app was launched once on an emulator (it showed the 403
+  dialog because no key was set); UI, GPS, WorkManager timing and offline behaviour
   have NOT been verified at runtime.
 * The optional CameraX capture was not implemented.
 
