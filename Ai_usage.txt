@@ -1,0 +1,57 @@
+AI USAGE DECLARATION  (DRAFT - student must review and edit before submitting)
+===============================================================================
+
+Anything marked [STUDENT TO VERIFY] is something the AI cannot know; replace it with the truth.
+Do not submit statements that are not accurate.
+
+1. TOOLS USED
+-------------
+* Claude Code (Anthropic's CLI/IDE agent) running the Claude Sonnet 5.5 model, inside VS Code.
+  [STUDENT TO VERIFY: model/version actually used, and any other AI tools such as ChatGPT or
+  Copilot that you used]
+
+2. WHAT THE AI GENERATED
+------------------------
+Working from the exam PDF, the API reference HTML and a prompt written by [STUDENT TO VERIFY: who
+wrote the prompt], the AI produced:
+* The Gradle project setup (version catalog, KSP, Compose, Room, WorkManager, Retrofit, Coil, osmdroid).
+* The data layer: Retrofit interface and DTOs, lenient serializers, API-key interceptor,
+  ApiResult/ApiError, Room entities/DAOs/database, and the repositories.
+* The WorkManager mechanism: VisitSyncEngine, VisitSyncWorker, scheduler, and the offline visit queue.
+* Utilities: location provider, connectivity observer, image compressor, score-to-colour mapping.
+* All Compose screens (Map, Landmarks, Activity, Add/View), ViewModels and navigation.
+* Unit tests (score colours, sort/filter, mapping, validation, error mapping, sync engine with fakes).
+* README.txt and this draft.
+* The git commit history was created by the AI in small steps while building.
+  [STUDENT TO VERIFY: whether you made further commits yourself]
+
+3. WHAT THE AI DID NOT / COULD NOT DO
+-------------------------------------
+* It did not have the student's API key, so the app was NOT run against the real API with a valid key.
+  Only an unauthenticated request was made, to confirm the 403 {"error":"invalid_or_expired_key"} shape.
+* It did not run the app on an emulator or device. Compilation (./gradlew assembleDebug) and the unit
+  tests (./gradlew testDebugUnitTest) were run; UI, GPS, WorkManager timing and offline behaviour
+  have NOT been verified at runtime.
+* The optional CameraX capture was not implemented.
+
+4. WHAT THE STUDENT MUST REVIEW AND TEST
+----------------------------------------
+[STUDENT TO VERIFY each item after doing it yourself]
+* Read and understand every file; be able to explain the architecture, the sync engine and why
+  Room is the single source of truth.
+* Put your own API_KEY in local.properties and run the manual test checklist (online visit,
+  airplane-mode visit then reconnect, invalid key, add with image, delete + undo, kill the app
+  mid-poll and reopen).
+* Check behaviour on a real device/emulator: location permission, GPS off, map tiles, image upload
+  under 2 MB, scores updating after a visit.
+* Confirm the code complies with the exam rules and your instructor's AI policy.
+
+5. STUDENT'S OWN CONTRIBUTION
+-----------------------------
+[STUDENT TO VERIFY: describe honestly what you did yourself - e.g. designing the requirements,
+reviewing/modifying code, testing, fixing bugs, and anything you changed after generation.]
+
+6. ACADEMIC INTEGRITY
+---------------------
+[STUDENT TO VERIFY: state that the project is your own work submitted in line with the course rules,
+and that AI use is declared accurately in this file.]
