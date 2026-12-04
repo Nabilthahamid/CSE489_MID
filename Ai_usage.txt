@@ -1,59 +1,57 @@
-AI USAGE DECLARATION  (DRAFT - student must review and edit before submitting)
-===============================================================================
-
-Anything marked [STUDENT TO VERIFY] is something the AI cannot know; replace it with the truth.
-Do not submit statements that are not accurate.
+AI USAGE DECLARATION
+====================
+CSE 489 Lab Exam - Smart Geo-Tagged Landmarks (v5)
 
 1. TOOLS USED
 -------------
-* Claude Code (Anthropic's CLI/IDE agent) running the Claude Sonnet 5.5 model, inside VS Code.
-  [STUDENT TO VERIFY: model/version actually used, and any other AI tools such as ChatGPT or
-  Copilot that you used]
+* Claude Code (Anthropic's CLI/IDE agent), running the Claude Sonnet 5.5 model, inside VS Code.
+  Used for the whole project: planning, code generation, building, testing and review.
+* [STUDENT: add any other AI tool you used (ChatGPT, Copilot, ...), or write "No other AI tools."]
 
 2. WHAT THE AI GENERATED
 ------------------------
-Working from the exam PDF, the API reference HTML and a prompt written by [STUDENT TO VERIFY: who
-wrote the prompt], the AI produced:
+Working from the exam PDF and the faculty API reference page, the AI produced:
 * The Gradle project setup (version catalog, KSP, Compose, Room, WorkManager, Retrofit, Coil, osmdroid).
-* The data layer: Retrofit interface and DTOs, lenient serializers, API-key interceptor,
+* The data layer: Retrofit interface and DTOs, lenient JSON serializers, API-key interceptor,
   ApiResult/ApiError, Room entities/DAOs/database, and the repositories.
 * The WorkManager mechanism: VisitSyncEngine, VisitSyncWorker, scheduler, and the offline visit queue.
 * Utilities: location provider, connectivity observer, image compressor, score-to-colour mapping.
-* All Compose screens (Map, Landmarks, Activity, Add/View), ViewModels and navigation.
-* Unit and instrumented tests (72 in total, all passing when run). They were deleted from the final
-  submission at the student's request; they remain in the git history.
-* README.txt and this draft.
+* All Compose screens (Map, Landmarks, Activity, Add/View), ViewModels and bottom navigation.
+* Unit and instrumented tests during development (72 in total, all passing when run). They were
+  removed from the final submission; they remain in the git history.
+* README.txt and this file.
 * The git commit history was created by the AI in small steps while building.
-  [STUDENT TO VERIFY: whether you made further commits yourself]
+* A final review pass: a lint run found that LocationManager.isLocationEnabled needs API 28 while
+  minSdk is 26 (crash risk on Android 8); this was fixed with LocationManagerCompat. The image
+  compressor was also changed to read the picked image once.
 
 3. WHAT THE AI DID NOT / COULD NOT DO
 -------------------------------------
-* It did not have the student's API key, so the app was NOT run against the real API with a valid key.
-  Only an unauthenticated request was made, to confirm the 403 {"error":"invalid_or_expired_key"} shape.
-* The app was not exercised on a device beyond one launch. Compilation (./gradlew assembleDebug), 47 unit tests and 25 on-device
-  Room/repository tests were run, and the app was launched once on an emulator (it showed the 403
-  dialog because no key was set); UI, GPS, WorkManager timing and offline behaviour
-  have NOT been verified at runtime.
-* The optional CameraX capture was not implemented.
+* The AI never ran the app end to end against the live API with a valid key. The faculty server
+  was unreachable from the AI's machine (connection timeouts) during the final review.
+* Checks the AI did run: ./gradlew assembleDebug (success), 47 unit tests (all passing, run from the
+  earlier commit that still contained them), and lint. The 25 on-device Room tests were run earlier
+  in development but not re-run in the final review.
+* Online visit flow, add/delete/restore against the server, GPS, WorkManager timing and offline
+  behaviour were not verified by the AI at runtime.
+* The optional CameraX capture was not implemented (the Photo Picker is used).
 
-4. WHAT THE STUDENT MUST REVIEW AND TEST
-----------------------------------------
-[STUDENT TO VERIFY each item after doing it yourself]
-* Read and understand every file; be able to explain the architecture, the sync engine and why
-  Room is the single source of truth.
-* Put your own API_KEY in local.properties and run the manual test checklist (online visit,
-  airplane-mode visit then reconnect, invalid key, add with image, delete + undo, kill the app
-  mid-poll and reopen).
-* Check behaviour on a real device/emulator: location permission, GPS off, map tiles, image upload
-  under 2 MB, scores updating after a visit.
-* Confirm the code complies with the exam rules and your instructor's AI policy.
-
-5. STUDENT'S OWN CONTRIBUTION
+4. STUDENT'S OWN CONTRIBUTION
 -----------------------------
-[STUDENT TO VERIFY: describe honestly what you did yourself - e.g. designing the requirements,
-reviewing/modifying code, testing, fixing bugs, and anything you changed after generation.]
+* Supplied the exam requirements (PDF) and directed the work.
+* Built the APK and installed it on a physical Android phone and an emulator, and tested it by hand.
+  This found real behaviour that was then analysed: a "No connection" dialog caused by the faculty
+  server being unreachable, and an "Invalid or expired API key" dialog showing the API key setup
+  had to be corrected.
+* Set up the personal API key in local.properties (git-ignored, never committed).
+* Asked for the end-to-end review against the exam PDF, and for the final fixes.
+* [STUDENT: add anything else you personally did, e.g. code you wrote or changed, features you
+  chose, bugs you found. Only write what is true.]
 
-6. ACADEMIC INTEGRITY
+5. ACADEMIC INTEGRITY
 ---------------------
-[STUDENT TO VERIFY: state that the project is your own work submitted in line with the course rules,
-and that AI use is declared accurately in this file.]
+* No backend was built or modified; only the faculty-provided API is used.
+* The API key is read from local.properties at build time and is not stored in the repository.
+* The AI use described above is declared as accurately as the author knows it.
+* [STUDENT: confirm in one line that you reviewed the code, understand it, and submit it in line
+  with the course rules.]
