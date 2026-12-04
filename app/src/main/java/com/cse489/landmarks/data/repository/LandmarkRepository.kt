@@ -45,19 +45,16 @@ class LandmarkRepository(
 
     suspend fun create(title: String, lat: Double, lon: Double, image: File): ApiResult<String> {
         val text = "text/plain".toMediaType()
-        val part = MultipartBody.Part.createFormData(
-            "image",
-            image.name,
-            image.asRequestBody("image/jpeg".toMediaType()),
-        )
-        val result = safeApiCall {
-            api.createLandmark(
-                title = title.toRequestBody(text),
-                lat = String.format(Locale.US, "%.6f", lat).toRequestBody(text),
-                lon = String.format(Locale.US, "%.6f", lon).toRequestBody(text),
-                image = part,
-            )
-        }
+        // A plain alphanumeric boundary (curl's style) instead of Retrofit's default
+        // UUID-with-dashes one, in case a WAF flags the default boundary format.
+        val body = MultipartBody.Builder("LandmarkBoundary7MA4YWxkTrZu0gW")
+            .setType(MultipartBody.FORM)
+            .addFormDataPart("title", null, title.toRequestBody(text))
+            .addFormDataPart("lat", null, String.format(Locale.US, "%.6f", lat).toRequestBody(text))
+            .addFormDataPart("lon", null, String.format(Locale.US, "%.6f", lon).toRequestBody(text))
+            .addFormDataPart("image", image.name, image.asRequestBody("image/jpeg".toMediaType()))
+            .build()
+        val result = safeApiCall { api.createLandmark(body) }
         return when (result) {
             is ApiResult.Success -> {
                 val id = result.value.id
