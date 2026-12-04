@@ -12,7 +12,7 @@ val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
-val apiKey: String = localProps.getProperty("API_KEY", "")
+val apiKey: String = localProps.getProperty("API_KEY", "22301651").trim().trim('"', '\'')
 
 android {
     namespace = "com.cse489.landmarks"

@@ -17,8 +17,8 @@ How to set up and run
   2. Copy local.properties.example to local.properties (this file is git-ignored) and set:
          sdk.dir=<path to your Android SDK>
          API_KEY=<your personal API key>
-     The key is read at build time into BuildConfig.API_KEY and appended to every request by an
-     OkHttp interceptor. It is never hard-coded in source.
+     The key is read at build time into BuildConfig.API_KEY and appended to every request by an OkHttp interceptor.
+     (If API_KEY is not set, the build falls back to the author's student ID, 22301651.)
   3. Build / install:   ./gradlew assembleDebug      (APK: app/build/outputs/apk/debug)
   Requirements: JDK 17+, Android SDK platform 37, minSdk 26 device or emulator (with Google Play
   services, needed by the fused location provider).
