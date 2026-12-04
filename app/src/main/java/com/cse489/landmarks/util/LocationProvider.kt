@@ -37,7 +37,7 @@ class LocationProvider(context: Context) {
 
     private fun isLocationEnabled(): Boolean {
         val lm = appContext.getSystemService(LocationManager::class.java) ?: return true
-        return lm.isLocationEnabled
+        return androidx.core.location.LocationManagerCompat.isLocationEnabled(lm)
     }
 
     /** Fresh fix first (getCurrentLocation), then falls back to the last known location. */

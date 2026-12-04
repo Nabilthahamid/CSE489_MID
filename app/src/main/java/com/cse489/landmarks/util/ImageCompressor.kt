@@ -8,6 +8,7 @@ import android.media.ExifInterface
 import android.net.Uri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
@@ -31,24 +32,27 @@ class ImageCompressor(private val context: Context) {
 
     suspend fun compress(uri: Uri, maxSide: Int = 1280, maxBytes: Int = 1_800_000): File =
         withContext(Dispatchers.IO) {
-            val resolver = context.contentResolver
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+            // Read the picker Uri's bytes exactly once: re-opening a content:// stream
+            // (e.g. from the Photo Picker) multiple times can intermittently fail.
+            val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
                 ?: throw IOException("Can't open the selected image")
+
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw IOException("The selected file is not a readable image")
+
             val opts = BitmapFactory.Options().apply { inSampleSize = ImageMath.sampleSize(bounds.outWidth, bounds.outHeight, maxSide) }
-            var bitmap = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
+            var bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
                 ?: throw IOException("The selected file is not a readable image")
 
-            val rotation = resolver.openInputStream(uri)?.use { stream ->
-                runCatching {
-                    when (ExifInterface(stream).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
-                        ExifInterface.ORIENTATION_ROTATE_90 -> 90f
-                        ExifInterface.ORIENTATION_ROTATE_180 -> 180f
-                        ExifInterface.ORIENTATION_ROTATE_270 -> 270f
-                        else -> 0f
-                    }
-                }.getOrDefault(0f)
-            } ?: 0f
+            val rotation = runCatching {
+                when (ExifInterface(ByteArrayInputStream(bytes)).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
+                    ExifInterface.ORIENTATION_ROTATE_90 -> 90f
+                    ExifInterface.ORIENTATION_ROTATE_180 -> 180f
+                    ExifInterface.ORIENTATION_ROTATE_270 -> 270f
+                    else -> 0f
+                }
+            }.getOrDefault(0f)
 
             val longest = maxOf(bitmap.width, bitmap.height)
             val scale = if (longest > maxSide) maxSide.toFloat() / longest else 1f
